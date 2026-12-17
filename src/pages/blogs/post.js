@@ -1,7 +1,6 @@
 import React from "react"
 import { graphql } from "gatsby"
 import Layout from '../../components/layout'
-import { MDXRenderer } from 'gatsby-plugin-mdx'
 
 export default function Component (props) {
 
