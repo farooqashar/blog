@@ -5,12 +5,10 @@ import {
   navLinkText
    } from '../components/layout.module.css'
 
-const mdxContext = require.context('../../blogs', false, /\.mdx$/)
+const mdxContext = require.context('../../blogs', true, /\.mdx$/)
 const postComponents = Object.fromEntries(
   mdxContext.keys().map(key => [key.replace(/^\.\//, ''), mdxContext(key).default])
 )
-const getPostComponent = contentFilePath =>
-  postComponents[contentFilePath.split('/').pop()]
 
 const Page = ({ data }) => {
 
@@ -18,7 +16,7 @@ const Page = ({ data }) => {
     <Layout title="Blog">
         {
         data.allMdx.nodes.map(node => {
-          const Post = getPostComponent(node.internal.contentFilePath)
+          const Post = postComponents[node.parent.relativePath]
           return (
           <div>
           <article key={node.id}>
@@ -47,8 +45,10 @@ export const query = graphql`
          date
         }
         id
-        internal {
-          contentFilePath
+        parent {
+          ... on File {
+            relativePath
+          }
         }
       }
     }
