@@ -1,0 +1,32 @@
+diff --git a/node_modules/gatsby-core-utils/dist/fetch-remote-file.js b/node_modules/gatsby-core-utils/dist/fetch-remote-file.js
+index 2653211..849128f 100644
+--- a/node_modules/gatsby-core-utils/dist/fetch-remote-file.js
++++ b/node_modules/gatsby-core-utils/dist/fetch-remote-file.js
+@@ -172,7 +172,7 @@ async function fetchFile({
+       // If the user did not provide an extension and we couldn't get one from remote file, try and guess one
+       if (!ext) {
+         // if this is fresh response - try to guess extension and cache result for future
+-        const filetype = await _fileType.default.fromFile(tmpFilename);
++        const filetype = await _fileType.default.fileTypeFromFile(tmpFilename);
+         if (filetype) {
+           ext = `.${filetype.ext}`;
+           filename += ext;
+diff --git a/node_modules/gatsby-core-utils/dist/fetch-remote-file.mjs b/node_modules/gatsby-core-utils/dist/fetch-remote-file.mjs
+index 06ac693..2dc71a4 100644
+--- a/node_modules/gatsby-core-utils/dist/fetch-remote-file.mjs
++++ b/node_modules/gatsby-core-utils/dist/fetch-remote-file.mjs
+@@ -1,4 +1,4 @@
+-import fileType from "file-type";
++import * as fileType from "file-type";
+ import path from "path";
+ import fs from "fs-extra";
+ import Queue from "fastq";
+@@ -167,7 +167,7 @@ async function fetchFile({
+       // If the user did not provide an extension and we couldn't get one from remote file, try and guess one
+       if (!ext) {
+         // if this is fresh response - try to guess extension and cache result for future
+-        const filetype = await fileType.fromFile(tmpFilename);
++        const filetype = await fileType.fileTypeFromFile(tmpFilename);
+         if (filetype) {
+           ext = `.${filetype.ext}`;
+           filename += ext;

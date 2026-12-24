@@ -12,7 +12,8 @@
     "start": "gatsby develop",
     "build": "gatsby build",
     "serve": "gatsby serve",
-    "clean": "gatsby clean"
+    "clean": "gatsby clean",
+    "postinstall": "patch-package"
   },
   "dependencies": {
     "@mdx-js/react": "^2.3.0",
@@ -22,17 +23,36 @@
     "gatsby-plugin-mdx": "^5.16.0",
     "gatsby-plugin-sharp": "^5.16.0",
     "gatsby-source-filesystem": "^5.16.0",
+    "patch-package": "^8.0.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },
   "engines": {
-    "node": ">=20.9.0"
+    "node": "^20.19.0 || >=22.12.0"
   },
   "overrides": {
     "@graphql-tools/utils": "^12.1.0",
+    "@parcel/bundler-default": "2.16.4",
+    "@parcel/cache": "2.16.4",
+    "@parcel/compressor-raw": "2.16.4",
+    "@parcel/core": "2.16.4",
+    "@parcel/namer-default": "2.16.4",
+    "@parcel/optimizer-terser": "2.16.4",
+    "@parcel/packager-js": "2.16.4",
+    "@parcel/packager-raw": "2.16.4",
+    "@parcel/plugin": "2.16.4",
+    "@parcel/reporter-dev-server": "2.16.4",
+    "@parcel/resolver-default": "2.16.4",
+    "@parcel/runtime-js": "2.16.4",
+    "@parcel/transformer-js": "2.16.4",
+    "@parcel/transformer-json": "2.16.4",
     "cookie": "^0.7.2",
+    "css-select": "^7.0.0",
+    "file-type": "^21.3.4",
+    "htmlparser2": "^12.0.0",
     "immutable": "^3.8.4",
     "lodash": "^4.18.1",
+    "node-html-parser": "^9.0.23",
     "path-to-regexp": "^0.1.13",
     "query-string": "^9.5.1",
     "serialize-javascript": "^7.1.5",
